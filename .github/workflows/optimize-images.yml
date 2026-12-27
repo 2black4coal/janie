@@ -1,0 +1,24 @@
+name: Optimize images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert hero image to WebP and save memorial photo
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq webp
+          cwebp -quiet -q 78 -resize 1600 0 client/public/images/rain2.png -o client/public/images/rain2.webp
+          cwebp -quiet -q 76 -resize 900 0 client/public/images/rain2.png -o client/public/images/rain2-900.webp
+          curl -fsSL "https://cache.legacy.net/legacy/images/cobrands/wktv/photos/63295581_1.jpgx?w=600&h=600&option=3" -o client/public/images/janie-marie-green.jpg || true
+          ls -l client/public/images/rain2.png client/public/images/rain2.webp client/public/images/rain2-900.webp client/public/images/janie-marie-green.jpg || true
+      - name: Commit optimized images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add client/public/images/rain2.webp client/public/images/rain2-900.webp client/public/images/janie-marie-green.jpg
+          git diff --cached --quiet || git commit -m "Add optimized WebP hero and memorial photo"
+          git push
