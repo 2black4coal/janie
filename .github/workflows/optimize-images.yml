@@ -8,23 +8,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Compress all images and audio
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq webp ffmpeg
           echo BEFORE; du -sh client/public/images client/public/sounds; find client/public -type f | sort | xargs ls -l
-          find client/public/images -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | while read f; do out="${f%.*}.webp"; cwebp -quiet -q 78 -resize 1400 0 "$f" -o "$out" || cwebp -quiet -q 78 "$f" -o "$out"; done
+          find client/public/images -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | while read f; do out="${f%.*}.webp"; cwebp -quiet -q 78 -resize 1400 0 "$f" -o "$out" || cwebp -quiet -q 78 "$f" -o "$out" || echo "SKIP $f"; done
           cwebp -quiet -q 78 -resize 1600 0 client/public/images/rain2.png -o client/public/images/rain2.webp
           cwebp -quiet -q 76 -resize 900 0 client/public/images/rain2.png -o client/public/images/rain2-900.webp
           curl -fsSL -A "Mozilla/5.0" "https://cache.legacy.net/legacy/images/cobrands/wktv/photos/63295581_1.jpgx?w=600&h=600&option=3" -o /tmp/janie.jpg && cwebp -quiet -q 85 /tmp/janie.jpg -o client/public/images/janie-marie-green.webp && cp /tmp/janie.jpg client/public/images/janie-marie-green.jpg || echo MEMORIAL_PHOTO_DOWNLOAD_FAILED
-          for f in client/public/sounds/*.mp3; do case "$f" in *-light.mp3) continue;; esac; out="${f%.mp3}-light.mp3"; ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 80k "$out"; done
-          grep -rlE '\.(png|jpg|jpeg)' client/src client/index.html | xargs -r sed -i -E 's/\.(png|jpg|jpeg)/.webp/g'
-          grep -rlE '\.mp3' client/src | xargs -r sed -i -E 's/([A-Za-z0-9_-]+)\.mp3/\1-light.mp3/g'
+          for f in client/public/sounds/*.mp3; do case "$f" in *-light.mp3) continue;; esac; out="${f%.mp3}-light.mp3"; ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 80k "$out" || echo "SKIP $f"; done
+          grep -rlE '/images/[^" ]*\.(png|jpg|jpeg)' client/src client/index.html | xargs -r sed -i -E 's#(/images/[^" ]*)\.(png|jpg|jpeg)#\1.webp#g'
+          sed -i 's|/images/rain2.webp" alt|/images/rain2.png" alt|' client/src/pages/Home.jsx
+          grep -rlE '/sounds/[^" ]*\.mp3' client/src | xargs -r sed -i -E 's#(/sounds/[^" ]*)\.mp3#\1-light.mp3#g'
           grep -rl 'light-light' client/src | xargs -r sed -i 's/light-light/light/g' || true
+          grep -q 'home-page picture' client/src/pages/home.css || echo '.home-page picture{display:contents}' >> client/src/pages/home.css
+          sed -i 's|/api/send-email|/api/create-checkout-session|' client/src/pages/CheckOut.jsx
+          sed -i 's|services: JSON.stringify(bookings),|services: JSON.stringify(bookings), bookings,|' client/src/pages/CheckOut.jsx
+          sed -i 's|Failed to send email|Failed to start Stripe payment|' client/src/pages/CheckOut.jsx
+          perl -0pi -e 's/localStorage\.removeItem\("myBookings"\);\s*setBookings\(\[\]\);\s*navigate\("\/checkout-success"\);/window.location.href = data.url;/s' client/src/pages/CheckOut.jsx
+          grep -n 'create-checkout-session\|data.url' client/src/pages/CheckOut.jsx
           echo AFTER; find client/public/images -name '*.webp' | sort | xargs ls -l; ls -l client/public/sounds/
       - name: Commit optimized assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add client/public client/src client/index.html
-          git diff --cached --quiet || git commit -m "Compress whole site: WebP images and light audio"
-          git push
+          git diff --cached --quiet || git commit -m "Compress whole site and send checkout to Stripe"
+          git pull --rebase origin main
+          git push origin main
