@@ -1,0 +1,12 @@
+name: Stripe check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Stripe checkout session via live API (no payment)
+        run: |
+          RESP=$(curl -sS -X POST https://janie-care.vercel.app/api/create-checkout-session -H 'Content-Type: application/json' -H 'Origin: https://janie-care.vercel.app' -d '{"bookings":[{"name":"Nail Care","price":55,"appointmentTime":"2027-01-05T10:00"}],"email":"stripe-check@example.com","fullName":"Stripe Check"}')
+          echo "$RESP" | sed -E 's#(checkout.stripe.com/)[^"]*#\1REDACTED#g'
+          echo "$RESP" | grep -q 'checkout.stripe.com' && echo STRIPE_SESSION_OK || (echo STRIPE_SESSION_FAILED; exit 1)
