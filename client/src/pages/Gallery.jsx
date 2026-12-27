@@ -11,12 +11,12 @@ export default function Gallery() {
   const audioRef = useRef(null);
 
   const images = [
-    "/images/gallery/gallery1.png",
-    "/images/gallery/gallery2.png",
-    "/images/gallery/gallery3.png",
-    "/images/gallery/gallery4.png",
-    "/images/gallery/gallery5.png",
-    "/images/gallery/gallery6.png",
+    "/images/gallery/gallery1.webp",
+    "/images/gallery/gallery2.webp",
+    "/images/gallery/gallery3.webp",
+    "/images/gallery/gallery4.webp",
+    "/images/gallery/gallery5.webp",
+    "/images/gallery/gallery6.webp",
   ];
 
   const overlayTexts = [
@@ -29,9 +29,9 @@ export default function Gallery() {
   ];
 
   const sounds = [
-    "/sounds/lonely-dance.mp3",
-    "/sounds/love-at.mp3",
-    "/sounds/you-hold-my-hand.mp3"
+    "/sounds/lonely-dance-light.mp3",
+    "/sounds/love-at-light.mp3",
+    "/sounds/you-hold-my-hand-light.mp3"
   ];
 
   const [index, setIndex] = useState(0);

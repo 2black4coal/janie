@@ -28,10 +28,10 @@ export default function CheckOut() {
         zip: formData.get("zip"),
         notes: formData.get("notes"),
         total: total.toFixed(2),
-        services: JSON.stringify(bookings),
+        services: JSON.stringify(bookings), bookings,
       };
 
-      const res = await fetch("/api/send-email", {
+      const res = await fetch("/api/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -41,14 +41,12 @@ export default function CheckOut() {
 
       if (!res.ok) {
         console.error("❌ API ERROR:", data);
-        alert(data.error || "Failed to send email");
+        alert(data.error || "Failed to start Stripe payment");
         return;
       }
 
       // Success — clear bookings and navigate
-      localStorage.removeItem("myBookings");
-      setBookings([]);
-      navigate("/checkout-success");
+      window.location.href = data.url;
 
     } catch (err) {
       console.error("💥 NETWORK ERROR:", err);

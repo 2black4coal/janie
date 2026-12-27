@@ -5,12 +5,12 @@ export default function Services() {
   const navigate = useNavigate();
 
   const services = [
-    { id: 1, name: "Deep Tissue Massage", description: "Relieves tension and stress", price: 120, duration: 60, image: "/images/services/sv1.jpg" },
-    { id: 2, name: "Aromatherapy", description: "Relaxing essential oil treatment", price: 90, duration: 45, image: "/images/services/sv2.jpg" },
-    { id: 3, name: "Hot Stone Massage", description: "Warm stones melt muscle tension", price: 140, duration: 75, image: "/images/services/sv3.jpg" },
-    { id: 4, name: "Female Hair‑Do", description: "Elegant styling for every occasion", price: 85, duration: 60, image: "/images/services/sv4.jpg" },
-    { id: 5, name: "Nail Care", description: "Polished, clean, and beautifully finished nails", price: 55, duration: 45, image: "/images/services/sv5.jpg" },
-    { id: 6, name: "Infant Comfort Care", description: "Gentle, nurturing care for your little one", price: 70, duration: 40, image: "/images/services/sv6.jpg" }
+    { id: 1, name: "Deep Tissue Massage", description: "Relieves tension and stress", price: 120, duration: 60, image: "/images/services/sv1.webp" },
+    { id: 2, name: "Aromatherapy", description: "Relaxing essential oil treatment", price: 90, duration: 45, image: "/images/services/sv2.webp" },
+    { id: 3, name: "Hot Stone Massage", description: "Warm stones melt muscle tension", price: 140, duration: 75, image: "/images/services/sv3.webp" },
+    { id: 4, name: "Female Hair‑Do", description: "Elegant styling for every occasion", price: 85, duration: 60, image: "/images/services/sv4.webp" },
+    { id: 5, name: "Nail Care", description: "Polished, clean, and beautifully finished nails", price: 55, duration: 45, image: "/images/services/sv5.webp" },
+    { id: 6, name: "Infant Comfort Care", description: "Gentle, nurturing care for your little one", price: 70, duration: 40, image: "/images/services/sv6.webp" }
   ];
 
   return (

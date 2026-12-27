@@ -10,7 +10,7 @@
   position: absolute;
   inset: 0;
 
-  background-image: url("/images/rain2.png");
+  background-image: url("/images/rain2.webp");
   background-size: cover;          /* full screen */
   background-repeat: no-repeat;
 
