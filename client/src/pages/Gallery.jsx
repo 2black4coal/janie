@@ -15,7 +15,7 @@ export default function Gallery() {
     "/images/gallery/gallery2.webp",
     "/images/gallery/gallery3.webp",
     "/images/gallery/gallery4.webp",
-    "/images/gallery/gallery5.webp",
+    "/images/gallery/gallery5.png",
     "/images/gallery/gallery6.webp",
   ];
 
