@@ -395,3 +395,9 @@
 .datetime-input{color:#111!important;background:rgba(255,255,255,.95)!important;border:2px solid rgba(255,255,255,.95)!important;border-radius:12px!important;padding:14px 18px!important;font-size:1.15rem!important;min-width:min(340px,90vw)!important;text-align:center!important;box-sizing:border-box!important;opacity:1!important;visibility:visible!important}
 .datetime-input::-webkit-calendar-picker-indicator{opacity:1!important;cursor:pointer!important}
 .confirm-btn,.back-btn{background:rgba(0,0,0,.55)!important;border:2px solid rgba(255,255,255,.9)!important;border-radius:999px!important;padding:14px 28px!important;font-size:1.15rem!important;font-weight:700!important;color:#fff!important;cursor:pointer!important;margin:6px auto!important;display:block!important;text-align:center!important}
+
+.confirm-card{max-width:520px!important}
+.confirm-input{color:#111!important;background:rgba(255,255,255,.96)!important;border:2px solid #fff!important;border-radius:12px!important;padding:14px 18px!important;font-size:1.15rem!important;width:min(360px,90vw)!important;min-width:min(360px,90vw)!important;height:auto!important;text-align:center!important;box-sizing:border-box!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;margin:0 auto!important;display:block!important}
+.confirm-input::-webkit-calendar-picker-indicator{opacity:1!important;cursor:pointer!important}
+.confirm-form{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;width:100%!important}
+.confirm-price{color:#fff!important;font-size:1.4rem!important;font-weight:700!important;text-shadow:0 1px 6px rgba(0,0,0,.8)!important}
