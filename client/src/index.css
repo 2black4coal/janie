@@ -9,3 +9,4 @@ html,body{margin:0;padding:0;width:100%;overflow-x:hidden;box-sizing:border-box}
 .btn-plus{width:72px;height:56px;font-size:3rem!important;font-weight:300}
 .btn-summary{width:72px;height:56px;font-size:2rem!important}
 .add-service-btn{width:84px;height:64px;font-size:3.6rem!important;font-weight:300}
+.btn-plus,.add-service-btn{text-shadow:none!important;-webkit-text-fill-color:#c9a96a!important}
