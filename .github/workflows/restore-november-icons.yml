@@ -1,0 +1,70 @@
+name: Restore November icons
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore original UI, reapply Stripe memorial compression centering
+        run: |
+          set -eux
+          ORIG=7129e957dfb548475a992c538b8c5d8de28f9c94
+          mkdir -p /tmp/keep
+          for f in client/src/pages/CheckOut.jsx client/src/pages/Home.jsx client/src/main.jsx client/src/pages/Remember.jsx; do cp "$f" "/tmp/keep/$(basename $f)"; done
+          git checkout $ORIG -- client/src
+          cp /tmp/keep/CheckOut.jsx client/src/pages/CheckOut.jsx
+          cp /tmp/keep/Home.jsx client/src/pages/Home.jsx
+          cp /tmp/keep/main.jsx client/src/main.jsx
+          cp /tmp/keep/Remember.jsx client/src/pages/Remember.jsx
+          rm -f client/src/pages/originalIcons.css
+          python3 - <<'PY'
+          import os,re,pathlib
+          roots=[pathlib.Path('client/public'),pathlib.Path('client/src')]
+          existing=set()
+          for r in roots:
+           for p in r.rglob('*'):
+            if p.is_file(): existing.add(p.name)
+          for p in pathlib.Path('client/src').rglob('*'):
+           if p.suffix not in ('.jsx','.js','.css'): continue
+           t=p.read_text(errors='ignore'); o=t
+           t=re.sub(r'originalIcons\.css[^\n]*\n','',t)
+           def img(m):
+            name=m.group(0); base=name.rsplit('.',1)[0]
+            return base+'.webp' if (base.split('/')[-1]+'.webp') in existing else name
+           t=re.sub(r'[A-Za-z0-9_./-]+\.(?:png|jpg|jpeg)',img,t)
+           def snd(m):
+            name=m.group(0); base=name.rsplit('.',1)[0]
+            return base+'-light.mp3' if (base.split('/')[-1]+'-light.mp3') in existing else name
+           t=re.sub(r'[A-Za-z0-9_./-]+\.mp3',snd,t)
+           if t!=o: p.write_text(t); print('compression',p)
+          idx=pathlib.Path('client/src/index.css')
+          idx.write_text(idx.read_text()+"\n/* centering only; original icon frames untouched */\nhtml,body{margin:0;padding:0;width:100%;overflow-x:hidden;box-sizing:border-box}\n*,*::before,*::after{box-sizing:border-box}\n#root{width:100%;margin:0 auto}\n.gallery-page,.services-page,.checkout-page,.confirmation-page,.my-bookings-page{margin-left:auto;margin-right:auto}\n")
+          PY
+          grep -R "create-checkout-session" client/src/pages/CheckOut.jsx
+          grep -R "janie-marie-green" client/src/pages/Home.jsx client/src/pages/Remember.jsx
+          grep -R -A6 -E "^\.btn-plus|^\.add-service-btn" client/src/pages/myBookings.css client/src/pages/checkOut.css || true
+          echo '=== diff vs original UI ==='
+          git diff $ORIG --stat -- client/src || true
+          git diff $ORIG -- client/src | head -n 300 || true
+      - name: Build
+        run: |
+          set -eux
+          if [ -f client/package.json ]; then cd client; fi
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm run build
+      - name: Commit
+        run: |
+          set -eux
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A client/src
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo no-changes; exit 0; fi
+          git commit -m "Restore November original icons and frames, keep Stripe memorial compression centering"
+          git push
