@@ -28,7 +28,7 @@ export default function CheckOut() {
         zip: formData.get("zip"),
         notes: formData.get("notes"),
         total: total.toFixed(2),
-        services: JSON.stringify(bookings), bookings,
+        services: JSON.stringify(bookings), bookings, bookings,
       };
 
       const res = await fetch("/api/create-checkout-session", {

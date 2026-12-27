@@ -5,7 +5,7 @@ export default function Remember() {
     <main style={{ minHeight: "100vh", background: "linear-gradient(180deg,#0b1622,#16283a)", color: "#f3ead9", display: "flex", alignItems: "center", justifyContent: "center", padding: "32px 18px", textAlign: "center", fontFamily: "Georgia, serif" }}>
       <div style={{ maxWidth: 620 }}>
         <p style={{ letterSpacing: 3, textTransform: "uppercase", fontSize: 12, opacity: 0.8 }}>In loving memory</p>
-        <img src="/images/janie-marie-green.webp" alt="Janie Marie Green" width="320" height="320" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.src = "https://cache.legacy.net/legacy/images/cobrands/wktv/photos/63295581_1.webpx?w=600&h=600&option=3"; }} style={{ width: "min(72vw,320px)", height: "auto", aspectRatio: "1", objectFit: "cover", borderRadius: "50%", border: "3px solid rgba(243,234,217,.65)", margin: "18px auto" }} />
+        <img src="/images/janie-marie-green.webp" alt="Janie Marie Green" width="320" height="320" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.src = "https://cache.legacy.net/legacy/images/cobrands/wktv/photos/29624e53-7a0a-48b4-bfe3-9e8213228bd4.pngx?w=678&h=880&option=3"; }} style={{ width: "min(72vw,320px)", height: "auto", aspectRatio: "1", objectFit: "cover", borderRadius: "50%", border: "3px solid rgba(243,234,217,.65)", margin: "18px auto" }} />
         <h1 style={{ fontSize: "clamp(32px,7vw,52px)", margin: "8px 0 4px", fontWeight: 500 }}>Janie Marie Green</h1>
         <p style={{ fontStyle: "italic", margin: 0, opacity: 0.9 }}>“Green Bean”</p>
         <p style={{ letterSpacing: 2, margin: "14px 0" }}>September 20, 1981 – December 20, 2026</p>
