@@ -12,3 +12,5 @@ img{max-width:100%}
 .booking-table th,.booking-table td{text-align:center!important}
 .intake-form,.checkout-card,.bookings-list,.booking-item,.empty-state{margin-left:auto!important;margin-right:auto!important}
 @media (max-width:640px){.checkout-card,.booking-item,.confirm-card{max-width:94vw!important}}
+.services-home-btn,.add-service-btn,.btn-plus,.btn-summary,.confirm-btn{background:transparent!important;border:none!important;box-shadow:none!important;width:auto!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;display:block!important;text-align:center!important}
+.intake-form{display:flex!important;flex-direction:column!important;align-items:center!important}
