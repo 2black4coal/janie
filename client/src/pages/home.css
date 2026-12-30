@@ -216,3 +216,22 @@ height: 23px;
     mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
   }
 }
+
+/* Desktop: same scene continues into left and right columns, full width. Subject stays pushed back in middle. */
+@media (min-width: 601px) {
+  .home-page::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: -20px;
+    background-image: url("/images/rain2.webp");
+    background-size: cover;
+    background-position: center 32%;
+    filter: blur(3px) brightness(0.78);
+    z-index: 0;
+  }
+  .hero-image {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
+  }
+}
