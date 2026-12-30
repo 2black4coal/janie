@@ -164,11 +164,11 @@ height: 23px;
 }
 /* Approved Janie hero: crop baked-in button area, real memorial pill overlays */
 .hero-image {
-  clip-path: inset(0 0 21% 0);
-  transform: scale(1.08);
+  clip-path: inset(0 0 9.5% 0);
+  transform: scale(1);
   transform-origin: center top;
 }
 @media (max-width: 600px) {
-  .hero-image { transform: scale(1.22); }
+  .hero-image { transform: scale(1.12); }
   .home-page { height: 100svh; min-height: 100svh; }
 }
