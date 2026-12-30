@@ -259,3 +259,43 @@ height: 23px;
     mask-image: none;
   }
 }
+
+/* Desktop like phone: one centered picture, whole scene, title up, transparent button below separated. */
+.cinema-frame { position: relative; }
+.cinema-frame::after {
+  content: "Janie's Care";
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translateX(-50%);
+  z-index: 6;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.9);
+  pointer-events: none;
+}
+.hero-image { clip-path: inset(0 0 12% 0); }
+.cinema-frame > div:nth-of-type(5) {
+  bottom: 5% !important;
+  background: rgba(3,8,18,0.28) !important;
+  border: 1px solid rgba(212,175,55,0.9) !important;
+}
+@media (min-width: 601px) {
+  .home-page { width: 100vw; height: 100svh; min-height: 100svh; background: radial-gradient(ellipse at center, #162636 0%, #05080d 78%); }
+  .home-page::before { content: none !important; display: none !important; background-image: none !important; }
+  .cinema-frame { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .hero-image {
+    content: url("/images/rain2.webp");
+    width: auto;
+    height: 100svh;
+    max-width: 100vw;
+    max-height: 100svh;
+    object-fit: contain;
+    object-position: center center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
