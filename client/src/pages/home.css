@@ -183,7 +183,7 @@ height: 23px;
   content: "";
   position: absolute;
   inset: -40px;
-  background-image: url("/images/media-generation-create-a-phone-front-page-samp-0-d936df35-df93-4ade-a64d-cfc4d8c53747.webp");
+  background-image: url("/images/media-generation-create-a-phone-front-page-samp-0-d936df35-df93-4ade-a64d-cfc4d8c53747.webp?v=jenny2");
   background-size: cover;
   background-position: center 35%;
   filter: blur(24px) brightness(0.55);
@@ -228,3 +228,33 @@ height: 23px;
 
 
 
+
+/* Desktop: scene covers entire screen, no dark side bars. Title above, pill below, separated. */
+.hero-title { display: none; }
+@media (min-width: 601px) {
+  .hero-image {
+    width: 100vw;
+    height: 100svh;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 28%;
+    clip-path: none;
+    transform: none;
+  }
+  .hero-title {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    color: #fff;
+    white-space: nowrap;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.85);
+    pointer-events: none;
+  }
+}
