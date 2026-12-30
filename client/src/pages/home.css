@@ -242,3 +242,20 @@ height: 23px;
 
 
 
+
+/* Desktop: ONE single wide picture only. No backdrop, no middle layer, no mask. */
+@media (min-width: 601px) {
+  .home-page::before { content: none !important; display: none !important; background-image: none !important; }
+  .home-page { background: #05080d; }
+  .hero-image {
+    content: url("/images/browser-download-20261230T012022.730678286Z-0-rain-wide.webp");
+    width: 100vw;
+    height: 100svh;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
