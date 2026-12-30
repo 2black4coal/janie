@@ -299,3 +299,22 @@ height: 23px;
     mask-image: none;
   }
 }
+
+/* Desktop: ONE wide picture fills ENTIRE screen edge to edge. No columns. */
+@media (min-width: 601px) {
+  .home-page { width: 100vw; height: 100svh; min-height: 100svh; background: #05080d; }
+  .home-page::before { content: none !important; display: none !important; background-image: none !important; }
+  .cinema-frame { width: 100%; height: 100%; display: block; }
+  .hero-image {
+    content: url("/images/browser-download-20261230T012022.730678286Z-0-rain-wide.webp");
+    width: 100vw;
+    height: 100svh;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center center;
+    clip-path: inset(0 0 12% 0);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
