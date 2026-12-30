@@ -235,3 +235,10 @@ height: 23px;
     mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
   }
 }
+
+@media (min-width: 601px) {
+  .home-page::before { filter: blur(18px) brightness(0.62); background-position: center 45%; inset: -60px; }
+}
+
+
+
