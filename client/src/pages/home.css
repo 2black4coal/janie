@@ -172,3 +172,59 @@ height: 23px;
   .hero-image { transform: scale(1.12); }
   .home-page { height: 100svh; min-height: 100svh; }
 }
+
+/* Full page edge to edge on desktop and phone: same approved picture fills every edge */
+.home-page {
+  width: 100vw;
+  height: 100svh;
+  min-height: 100svh;
+}
+.home-page::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background-image: url("/images/media-generation-create-a-phone-front-page-samp-0-d936df35-df93-4ade-a64d-cfc4d8c53747.webp");
+  background-size: cover;
+  background-position: center 35%;
+  filter: blur(24px) brightness(0.55);
+  z-index: 0;
+}
+.cinema-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-image {
+  width: auto;
+  height: 100svh;
+  max-width: 100vw;
+  max-height: 100svh;
+  object-fit: contain;
+  transform: none;
+}
+@media (max-width: 600px) {
+  .hero-image {
+    width: 100vw;
+    height: 100svh;
+    object-fit: cover;
+    object-position: center top;
+    transform: none;
+  }
+}
+
+/* Raise title and pill higher, clear space below Jenny */
+.cinema-frame { align-items: flex-start; }
+.hero-image { height: 84svh; max-height: 84svh; }
+@media (max-width: 600px) {
+  .hero-image { height: 84svh; max-height: 84svh; }
+}
+
+
+
+
+
+
